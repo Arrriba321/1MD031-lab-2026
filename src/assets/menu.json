@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Nasty Patty",
+    "kCal": 20,
+    "lactose": true,
+    "gluten": false,
+    "img": "/img/nastypatty.jpeg"
+  },
+  {
+    "name": "Real Burger",
+    "kCal": 0,
+    "lactose": false,
+    "gluten": false,
+    "img": "/img/realburger.jpeg"
+  },
+  {
+    "name": "Jhon",
+    "kCal": 801,
+    "lactose": true,
+    "gluten": true,
+    "img": "/img/faceburger.jpeg"
+  }
+]
