@@ -4,6 +4,7 @@
       <img :src="burger.img">
       <ul>
         <li>{{burger.kCal}} kCal</li>
+
         <li class="allergens">
           <span v-if="burger.lactose || burger.gluten">
             Contains:
@@ -12,6 +13,11 @@
           </span>
           <span v-else>Gluten and lactose free</span>
         </li>
+        <div>
+          <button v-on:click="decrease">-</button>
+            {{ amountOrdered }}
+          <button v-on:click="increase">+</button>
+        </div>
       </ul>
   </article>
 </template>
@@ -21,6 +27,19 @@ export default {
   name: 'OneBurger',
   props: {
     burger: Object
+  },
+  data: function () {
+    return {
+      amountOrdered: 0,
+    }
+  },
+  methods: {
+    increase: function() {
+      this.amountOrdered++;
+    },
+    decrease: function() {
+      if (this.amountOrdered > 0) this.amountOrdered--;
+    },
   }
 }
 </script>
@@ -32,7 +51,6 @@ export default {
   width:100%;
   object-fit: cover;
 }
-
 .burger {
   padding: 16px;
   background-color: antiquewhite;

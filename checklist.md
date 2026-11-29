@@ -49,7 +49,7 @@ Your HomeView.vue file:
 - [ ] ... has an order button that sends the information from the text boxes, the gender, all items on the order, and the delivery location to the server (to be realyed to the dispatcher)
 
 Your OneBurger.vue component:
-- [ ] ... allows adding and removing burgers from the order
+- [X] ... allows adding and removing burgers from the order
 - [X] ... only displays allergy information if relevant (either only if it contains gluten or lactose, or only if it's gluten or lactose free)
 
 Your Dispatcher.vue file:

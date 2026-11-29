@@ -31,23 +31,23 @@
             </h4>
             <form>
                 <div>
-                    <label for="firstname">Full Name</label><br>
-                    <input type="text" id="firstname" required="required" placeholder="First- and Last name">
+                    <label for="fullname">Full Name</label><br>
+                    <input type="text" v-model="fullname" id="fullname" required="required" placeholder="First- and Last name">
 
                     <label for="email">E-mail</label><br>
-                    <input type="email" id="email" required="required" placeholder="E-mail adress">
+                    <input type="email" v-model="email" id="email" required="required" placeholder="E-mail adress">
 
                     <label for="street">Street</label><br>
-                    <input type="text" id="street" required="required" placeholder="Street name">
+                    <input type="text" v-model="street" id="street" required="required" placeholder="Street name">
 
-                    <label for="housenumber">House</label><br>
-                    <input type="number" id="housenumber" required="required" placeholder="House number">
+                    <label for="houseNumber">House</label><br>
+                    <input type="number" v-model="houseNumber" id="houseNumber" required="required" placeholder="House number">
                 </div>
                 <div class="payment">
                     <label for="payment">Payment options</label><br>
-                    <select id="payment">
+                    <select id="payment" v-model="payment">
                         <option>Debit card</option>
-                        <option selected="selected">Credit card</option>
+                        <option>Credit card</option>
                         <option>Apple pay</option>
                         <option>Klarna</option>
                         <option>Cash</option>
@@ -55,13 +55,13 @@
                 </div>
                 <div>
                     <label for="gender">Gender</label><br>
-                    <input type="radio" name="gender" value="male"> Male<br>
-                    <input type="radio" name="gender" value="female"> Female<br>
-                    <input type="radio" name="gender" value="non-binary"> Non-binary<br>
-                    <input type="radio" name="gender" value="undisclosed" checked="checked"> Undisclosed<br>
+                    <input type="radio" v-model="gender" value="male"> Male<br>
+                    <input type="radio" v-model="gender" value="female"> Female<br>
+                    <input type="radio" v-model="gender" value="non-binary"> Non-binary<br>
+                    <input type="radio" v-model="gender" value="undisclosed"> Undisclosed<br>
                 </div>
             </form>
-            <button type="submit" value="Send">
+            <button type="button" value="Send" v-on:click="placeOrder">
                 <img src="/img/checkmark.png.webp"> Place order
             </button>
         </section>
@@ -84,7 +84,7 @@ import io from 'socket.io-client'
 
 const socket = io("localhost:3000");
 
-function MenuItem(name, URL, kCal, allergens) {
+/*function MenuItem(name, URL, kCal, allergens) {
   this.name = name;
   this.url = URL;
   this.kCal = kCal;
@@ -95,7 +95,7 @@ const burg1 = new MenuItem("Nasty Patty", "/img/nastypatty.jpeg", 20, "nuts")
 const burg2 = new MenuItem("Real Burger", "/img/realburger.jpeg", 0, "gluten")
 const burg3 = new MenuItem("Jhon", "/img/faceburger.jpeg", 801, "lactose")
 
-const burgs = [burg1, burg2, burg3]
+const burgs = [burg1, burg2, burg3]*/
 
 export default {
   name: 'HomeView',
@@ -104,12 +104,22 @@ export default {
   },
   data: function () {
     return {
-      menu: menu
+      menu: menu,
+      fullname: "",
+      email: "",
+      street: "",
+      houseNumber: "",
+      payment: "Klarna",
+      gender: "undisclosed",
+      orderedBurgers: 0,
     }
   },
   methods: {
     getOrderNumber: function () {
       return Math.floor(Math.random()*100000);
+    },
+    placeOrder: function() {
+      console.log(this.fullname, this.email, this.street, this.houseNumber, this.payment, this.gender)
     },
     addOrder: function (event) {
       var offset = {x: event.currentTarget.getBoundingClientRect().left,
