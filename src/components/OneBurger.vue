@@ -13,9 +13,9 @@
           </span>
           <span v-else>Gluten and lactose free</span>
         </li>
-        <div>
+        <div class="counter">
           <button v-on:click="decrease">-</button>
-            {{ amountOrdered }}
+            <span>{{ amountOrdered }}</span>
           <button v-on:click="increase">+</button>
         </div>
       </ul>
@@ -36,10 +36,18 @@ export default {
   methods: {
     increase: function() {
       this.amountOrdered++;
+      this.updateOrderedBurgers();
     },
     decrease: function() {
       if (this.amountOrdered > 0) this.amountOrdered--;
+      this.updateOrderedBurgers();
     },
+    updateOrderedBurgers: function () {
+  this.$emit('orderedBurger', { name:   this.burger.name,
+                                amount: this.amountOrdered
+                              }
+  );
+},
   }
 }
 </script>
@@ -58,5 +66,19 @@ export default {
   margin-left: 10px;
   margin-right: 10px;
   flex: 1;
+}
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.counter button {
+  width: 40px;
+  margin: 0;
+  font-size: 18px;
+}
+.counter span {
+  width: 30px;
+  text-align: center;
 }
 </style>
