@@ -130,13 +130,19 @@ export default {
         this.gender
       );
       console.log(this.orderedBurgers);
+
       socket.emit("addOrder", {
         orderId: this.getOrderNumber(),
         details: { x: this.location.x, y: this.location.y },
         orderItems: this.orderedBurgers,
+        customer: {
+          name: this.fullname,
+          email: this.email,
+          payment: this.payment,
+          gender: this.gender,
+        }
       });
     },
-  },
   addToOrder: function (event) {
     this.orderedBurgers[event.name] = event.amount;
   },
@@ -150,6 +156,7 @@ export default {
       x: event.clientX - 10 - offset.x,
       y: event.clientY - 10 - offset.y,
     };
+  },
   },
 };
 </script>
@@ -265,11 +272,12 @@ main {
 #map {
   width: 1920px;
   height: 1078px;
+  position: relative;
   background: url("/img/polacks.jpg");
 }
 
 #map div {
-  position: relative;
+  position: absolute;
   background: black;
   color: white;
   border-radius: 10px;
