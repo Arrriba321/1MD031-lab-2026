@@ -44,22 +44,22 @@ The style.css file contains:
 
 Your HomeView.vue file:
 - [X] ... contains a MenuItem constructor (that is not used)
-- [ ] ... loads the information from the menu.json object and inserts the information to the burger selection section
-- [ ] ... allows the customer to click in the interactive map to select delivery location
-- [ ] ... has an order button that sends the information from the text boxes, the gender, all items on the order, and the delivery location to the server (to be realyed to the dispatcher)
+- [X] ... loads the information from the menu.json object and inserts the information to the burger selection section
+- [X] ... allows the customer to click in the interactive map to select delivery location
+- [X] ... has an order button that sends the information from the text boxes, the gender, all items on the order, and the delivery location to the server (to be realyed to the dispatcher)
 
 Your OneBurger.vue component:
 - [X] ... allows adding and removing burgers from the order
 - [X] ... only displays allergy information if relevant (either only if it contains gluten or lactose, or only if it's gluten or lactose free)
 
 Your Dispatcher.vue file:
-- [ ] ... shows for every order :
-    - [ ] a location on the map
-    - [ ] the order information
-    - [ ] the customer information
+- [X] ... shows for every order :
+    - [X] a location on the map
+    - [X] the order information
+    - [X] the customer information
 
 ## Optional
-- [ ] Only allow the order to be sent if all necessary information are provided
+- [X] Only allow the order to be sent if all necessary information are provided
 - [ ] Display receipt on the customer page as well
 - [ ] Allow the dispatcher to handle orders by providing buttons next to every order that can switch the order status to "in preparation" and "done"
 - [ ] Display the order status to the customer and update it in the customer view if updated by the dispatcher

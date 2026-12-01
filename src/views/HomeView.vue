@@ -69,10 +69,14 @@
           <img src="/img/checkmark.png.webp" /> Place order
         </button>
       </div>
-
-      <div class="mapArea">
-        <div id="map" v-on:click="setLocation">
-          <div v-bind:style="{ left: location.x + 'px', top: location.y + 'px' }">T</div>
+      <div class="mapSection">
+        <h3>Please mark location of delivery</h3>
+        <div class="mapArea">
+          <div id="map" v-on:click="setLocation">
+            <div v-bind:style="{ left: location.x + 'px', top: location.y + 'px' }">
+              T
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -131,6 +135,21 @@ export default {
       );
       console.log(this.orderedBurgers);
 
+      var total = 0;
+      for (var name in this.orderedBurgers) {
+        total += this.orderedBurgers[name];
+      }
+
+      if (!this.fullname || !this.email) {
+        alert("Please enter name and email");
+        return;
+      }
+
+      if (total === 0) {
+        alert("No items selected");
+        return;
+      }
+
       socket.emit("addOrder", {
         orderId: this.getOrderNumber(),
         details: { x: this.location.x, y: this.location.y },
@@ -140,23 +159,23 @@ export default {
           email: this.email,
           payment: this.payment,
           gender: this.gender,
-        }
+        },
       });
     },
-  addToOrder: function (event) {
-    this.orderedBurgers[event.name] = event.amount;
-  },
-  setLocation: function (event) {
-    var offset = {
-      x: event.currentTarget.getBoundingClientRect().left,
-      y: event.currentTarget.getBoundingClientRect().top,
-    };
+    addToOrder: function (event) {
+      this.orderedBurgers[event.name] = event.amount;
+    },
+    setLocation: function (event) {
+      var offset = {
+        x: event.currentTarget.getBoundingClientRect().left,
+        y: event.currentTarget.getBoundingClientRect().top,
+      };
 
-    this.location = {
-      x: event.clientX - 10 - offset.x,
-      y: event.clientY - 10 - offset.y,
-    };
-  },
+      this.location = {
+        x: event.clientX - 10 - offset.x,
+        y: event.clientY - 10 - offset.y,
+      };
+    },
   },
 };
 </script>
@@ -268,7 +287,10 @@ main {
   height: 500px;
   position: relative;
 }
-
+.map-section h3 {
+  color: white;
+  margin-left: 10px;
+}
 #map {
   width: 1920px;
   height: 1078px;
